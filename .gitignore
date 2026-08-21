@@ -1,0 +1,20 @@
+# Build output
+target/
+
+# Local database files
+*.db
+*.db-journal
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+
+# Personal prep notes (not part of the application)
+interview-prep/

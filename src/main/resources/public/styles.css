@@ -1,0 +1,420 @@
+/* ============================================================
+   BankLite styles — plain CSS, no framework.
+   CSS custom properties (variables) keep the palette in one place.
+   ============================================================ */
+
+:root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --border: #e3e8ef;
+    --ink: #1c2733;          /* primary text */
+    --ink-secondary: #52606d;
+    --ink-muted: #7b8794;
+    --accent: #1d4ed8;       /* primary action blue */
+    --accent-dark: #1e40af;
+    --accent-soft: #eff4ff;
+    --positive: #0e7a4a;     /* money in  */
+    --positive-soft: #e3f5ec;
+    --negative: #b3352c;     /* money out */
+    --negative-soft: #fbeae8;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.10);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* ---------- Header ---------- */
+
+.topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand h1 {
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.tagline {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.col-main,
+.col-side {
+    display: grid;
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Stat tiles ---------- */
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.stat-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 20px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--ink-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+}
+
+.card h2 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.hint {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+}
+
+/* ---------- Tables ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-secondary);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+}
+
+td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+th.num,
+td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.row-click {
+    cursor: pointer;
+}
+
+.row-click:hover {
+    background: var(--accent-soft);
+}
+
+.row-selected {
+    background: var(--accent-soft);
+}
+
+.mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+}
+
+.empty {
+    color: var(--ink-muted);
+    text-align: center;
+    padding: 18px 0;
+}
+
+/* Badges: color + TEXT label together (never color alone). */
+.badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-checking {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+}
+
+.badge-savings {
+    background: #f2edff;
+    color: #5b3fbc;
+}
+
+.badge-in {
+    background: var(--positive-soft);
+    color: var(--positive);
+}
+
+.badge-out {
+    background: var(--negative-soft);
+    color: var(--negative);
+}
+
+.amount-in {
+    color: var(--positive);
+    font-weight: 600;
+}
+
+.amount-out {
+    color: var(--negative);
+    font-weight: 600;
+}
+
+.balance-negative {
+    color: var(--negative);
+    font-weight: 600;
+}
+
+/* ---------- Forms ---------- */
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    margin: 10px 0 4px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    color: var(--ink);
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--accent-dark);
+}
+
+.btn-secondary {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+}
+
+.btn-secondary:hover {
+    background: #dfe9ff;
+}
+
+.btn-outline {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+    background: var(--bg);
+}
+
+.btn-link {
+    background: none;
+    color: var(--accent);
+    padding: 0;
+    font-size: 13px;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+}
+
+.btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.btn-row .btn {
+    flex: 1;
+}
+
+/* ---------- Activity feed ---------- */
+
+.activity {
+    list-style: none;
+    font-size: 13px;
+}
+
+.activity li {
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    color: var(--ink-secondary);
+}
+
+.activity li:last-child {
+    border-bottom: none;
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 480px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.22);
+    z-index: 50;
+}
+
+.toast-success {
+    background: var(--positive);
+}
+
+.toast-error {
+    background: var(--negative);
+}
+
+.hidden {
+    display: none;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    padding: 10px 0 28px;
+}
